@@ -39,6 +39,8 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ portal = 'admin'
   const [otpCode, setOtpCode] = useState('');
   const [otpInfo, setOtpInfo] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [forgot, setForgot] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
 
   // Check bootstrap status on mount
   useEffect(() => {
@@ -133,6 +135,23 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ portal = 'admin'
       const msg = err instanceof Error ? err.message : 'Could not resend the code.';
       setError(msg);
       if (/sign in again/i.test(msg)) setOtp(null);
+    }
+  };
+
+  const handleForgotPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    try {
+      await apiFetch('/api/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ email: email.trim().toLowerCase() }),
+      });
+      setResetSent(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to send the reset link.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -336,6 +355,36 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ portal = 'admin'
               <button type="button" onClick={() => { setOtp(null); setOtpCode(''); setError(null); }} className="text-[#9bbdb6] hover:text-white cursor-pointer">Back</button>
             </div>
           </form>
+        ) : forgot ? (
+          /* Forgot password: same email reset as players */
+          <form onSubmit={handleForgotPassword} className="space-y-4">
+            {resetSent ? (
+              <p className="text-xs text-emerald-400 text-center">
+                If that account exists, a reset link was sent. It works for 30 minutes. After changing your password, come back to {isSupport ? '/support' : '/admin'} to sign in.
+              </p>
+            ) : (
+              <>
+                <label className="block text-xs font-semibold text-[#9bbdb6]">{isSupport ? 'Agent Email' : 'Admin Email'}</label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full px-3 py-2.5 text-xs rounded-xl bg-[#041413] border border-[#0e3330] text-white focus:outline-none focus:border-[#ff5d73]"
+                />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#e11d48] to-[#e8590c] text-white font-extrabold text-xs disabled:opacity-60"
+                >
+                  {loading ? 'Sending...' : 'Send Reset Link'}
+                </button>
+              </>
+            )}
+            <button type="button" onClick={() => { setForgot(false); setResetSent(false); setError(null); }} className="block mx-auto text-[11px] text-[#9bbdb6] hover:text-white cursor-pointer">
+              Back to sign in
+            </button>
+          </form>
         ) : (
           /* Normal Admin Login Form */
           <form onSubmit={handleAdminLogin} className="space-y-4">
@@ -376,6 +425,9 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ portal = 'admin'
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
               <span>{loading ? 'Signing in...' : isSupport ? 'Sign In to Chat Support' : 'Sign In to Admin Panel'}</span>
+            </button>
+            <button type="button" onClick={() => { setForgot(true); setPassword(''); setError(null); }} className="block mx-auto text-[11px] text-[#ff5d73] hover:underline cursor-pointer">
+              Forgot password?
             </button>
           </form>
         )}
