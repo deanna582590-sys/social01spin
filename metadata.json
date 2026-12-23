@@ -1,0 +1,6 @@
+{
+  "name": "Social Spin",
+  "description": "Premium real-money gaming lounge with fish games, slots, and keno, fast cashouts, player tiers, leaderboard, and 24/7 support chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

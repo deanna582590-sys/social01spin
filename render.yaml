@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: socialspin-app
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: socialspin-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

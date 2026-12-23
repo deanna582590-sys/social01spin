@@ -1,0 +1,489 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* =====================================================================
+       SOCIAL SPIN DESIGN TOKENS — single source of truth for all colors
+       ===================================================================== */
+
+    /* Base surfaces */
+    --bg-main: #041413;
+    --bg-secondary: #071c1a;
+    --bg-card: #0a2725;
+    --bg-card-hover: #103733;
+
+    /* Brand gradient stops */
+    --grad-pink: #ff5d73;
+    --grad-violet: #e8590c;
+    --grad-magenta: #e11d48;
+    --grad-purple: #f76707;
+    --grad-teal: #2ee6c5;
+    --grad-gold-start: #f59e0b;
+    --grad-gold-mid: #eab308;
+    --grad-gold-end: #d97706;
+
+    /* Accent colors */
+    --color-primary: #2ee6c5;
+    --color-primary-blue: #20c9ac;
+    --color-cyan: #2ee6c5;
+    --color-purple: #f76707;
+    --color-magenta: #e11d48;
+    --color-pink: #ff5d73;
+
+    /* Status colors */
+    --color-active: #22c55e;      /* green – Active */
+    --color-pending: #f59e0b;     /* amber – Pending */
+    --color-badge-red: #ef4444;   /* red – notification badge */
+
+    /* Text */
+    --color-text: #FFFFFF;
+    --color-muted: #9bbdb6;
+
+    /* Borders & glows */
+    --border-neon: rgba(232, 89, 12, 0.4);
+    --glow-purple: rgba(247, 103, 7, 0.5);
+    --glow-teal: rgba(46, 230, 197, 0.4);
+    --glow-pink: rgba(255, 93, 115, 0.4);
+
+    /* Transition speeds */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 300ms ease;
+
+    /* Fonts */
+    --font-outfit: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-outfit);
+    background-color: var(--bg-main);
+    color: var(--color-text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================
+   GRADIENT TEXT / BUTTONS — Social Spin brand helpers
+   ============================================================ */
+
+/* Gradient heading text: pink → violet */
+.gradient-text {
+  background: linear-gradient(135deg, var(--grad-pink) 0%, var(--grad-violet) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Magenta → purple gradient button base */
+.btn-gradient {
+  background: linear-gradient(135deg, var(--grad-magenta) 0%, var(--grad-violet) 100%);
+  color: #fff;
+  transition: filter var(--transition-base), transform var(--transition-fast), box-shadow var(--transition-base);
+  box-shadow: 0 4px 20px -4px rgba(225, 29, 72, 0.5);
+}
+.btn-gradient:hover { filter: brightness(1.15); transform: translateY(-1px); }
+.btn-gradient:active { transform: scale(0.96); filter: brightness(0.95); }
+
+/* Gold gradient — Deposit button */
+.btn-gold {
+  background: linear-gradient(135deg, var(--grad-gold-start) 0%, var(--grad-gold-mid) 50%, var(--grad-gold-end) 100%);
+  color: #041413;
+  font-weight: 900;
+  transition: filter var(--transition-base), transform var(--transition-fast), box-shadow var(--transition-base);
+  box-shadow: 0 4px 18px -4px rgba(234, 179, 8, 0.6);
+  animation: goldPulseGlow 3s ease-in-out infinite;
+}
+.btn-gold:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.btn-gold:active { transform: scale(0.96); filter: brightness(0.95); animation: none; }
+
+@keyframes goldPulseGlow {
+  0%, 100% { box-shadow: 0 4px 18px -4px rgba(234, 179, 8, 0.6); }
+  50%       { box-shadow: 0 4px 32px -2px rgba(234, 179, 8, 0.85); }
+}
+
+/* Purple glow pulse on primary buttons */
+.btn-primary-pulse {
+  animation: primaryPulse 3s ease-in-out infinite;
+}
+@keyframes primaryPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(247, 103, 7, 0); }
+  50%       { box-shadow: 0 0 22px 4px rgba(247, 103, 7, 0.45); }
+}
+
+/* Translucent dark card with neon border */
+.card-neon {
+  background: rgba(10, 39, 37, 0.75);
+  border: 1px solid rgba(232, 89, 12, 0.35);
+  box-shadow: 0 0 18px -6px rgba(247, 103, 7, 0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+  border-radius: 1rem;
+  backdrop-filter: blur(8px);
+  transition: box-shadow var(--transition-base), border-color var(--transition-base);
+}
+.card-neon:hover {
+  border-color: rgba(232, 89, 12, 0.65);
+  box-shadow: 0 0 32px -4px rgba(247, 103, 7, 0.45);
+}
+
+/* Soft teal glow */
+.card-teal {
+  background: rgba(10, 42, 39, 0.8);
+  border: 1px solid rgba(46, 230, 197, 0.3);
+  box-shadow: 0 0 18px -6px rgba(46, 230, 197, 0.25), inset 0 1px 0 rgba(255,255,255,0.04);
+  border-radius: 1rem;
+  backdrop-filter: blur(8px);
+}
+
+/* Custom glowing effects (kept for backward compat) */
+.glow-cyan {
+  box-shadow: 0 0 25px -4px rgba(46, 230, 197, 0.45);
+}
+.glow-cyan-sm {
+  box-shadow: 0 0 12px -2px rgba(46, 230, 197, 0.4);
+}
+.glow-purple {
+  box-shadow: 0 0 25px -4px rgba(247, 103, 7, 0.5);
+}
+.glow-border-cyan {
+  border-color: rgba(46, 230, 197, 0.4);
+  box-shadow: inset 0 0 15px rgba(46, 230, 197, 0.08), 0 0 15px rgba(46, 230, 197, 0.25);
+}
+.glow-text-cyan {
+  text-shadow: 0 0 12px rgba(46, 230, 197, 0.75);
+}
+.glow-text-purple {
+  text-shadow: 0 0 14px rgba(247, 103, 7, 0.85);
+}
+
+/* ============================================================
+   SMOOTH TRANSITIONS
+   ============================================================ */
+/* Smooth page-section entrance */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-slide-up {
+  animation: fadeSlideUp var(--transition-slow) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Floating chat panel slide-up + fade */
+@keyframes chatSlideUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-chat-open {
+  animation: chatSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Universal hover / tap transition defaults */
+button, a {
+  transition: color var(--transition-fast), background-color var(--transition-fast),
+              border-color var(--transition-fast), box-shadow var(--transition-fast),
+              transform var(--transition-fast), filter var(--transition-fast);
+}
+button:active, a:active {
+  transform: scale(0.97);
+}
+
+/* Custom Marquee Animations for Live Win & Announcement Tickers */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker 50s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+.animate-strip {
+  display: flex;
+  width: max-content;
+  animation: ticker 40s linear infinite;
+}
+
+.animate-strip:hover {
+  animation-play-state: paused;
+}
+
+/* Pulse animation */
+@keyframes neonPulse {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(46, 230, 197, 0.6));
+  }
+  50% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 18px rgba(247, 103, 7, 0.8));
+  }
+}
+
+.animate-neon-pulse {
+  animation: neonPulse 3s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars for dark navy surfaces */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main, #041413);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-card, #0a2725);
+  border-radius: 4px;
+  border: 1px solid rgba(232, 89, 12, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--grad-violet, #e8590c);
+}
+
+/* ============================================================
+   AUTO-GROWING TEXTAREA (Part F)
+   ============================================================ */
+.auto-grow-textarea {
+  field-sizing: content;      /* modern Chrome / Edge */
+  min-height: 2.25rem;        /* ~1 line */
+  max-height: 40vh;
+  overflow-y: auto;
+  resize: none;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Message bubble text wrapping */
+.chat-bubble {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Docked support chat: fixed, viewport-based height so only the message list scrolls
+   (like WhatsApp/Telegram). The rem offsets reserve room for the dashboard header,
+   page padding and the mobile bottom tab bar. */
+.chat-docked {
+  height: calc(100vh - 9rem);
+  height: calc(100dvh - 9rem);
+  min-height: 320px;
+}
+@media (min-width: 640px) {
+  .chat-docked {
+    height: calc(100vh - 10.5rem);
+    height: calc(100dvh - 10.5rem);
+  }
+}
+@media (min-width: 1024px) {
+  .chat-docked {
+    height: calc(100vh - 8rem);
+    height: calc(100dvh - 8rem);
+    min-height: 580px;
+  }
+}
+
+
+/* ==========================================================================
+   Admin inbox: "new message" alerts (theme colours unchanged)
+   ========================================================================== */
+@keyframes lvBarPulse {
+  0%, 100% { box-shadow: inset 4px 0 0 #2ee6c5, 0 0 0 0 rgba(46, 230, 197, 0); }
+  50%      { box-shadow: inset 4px 0 0 #2ee6c5, 0 0 22px -2px rgba(46, 230, 197, 0.45); }
+}
+@keyframes lvRing {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes lvToastIn {
+  0%   { transform: translateX(120%); opacity: 0; }
+  100% { transform: translateX(0);    opacity: 1; }
+}
+@keyframes lvBell {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-12deg); }
+  45% { transform: rotate(8deg); }
+  60% { transform: rotate(-5deg); }
+  75% { transform: rotate(0); }
+}
+
+.lv-row-new {
+  background: linear-gradient(90deg, rgba(46, 230, 197, 0.20) 0%, rgba(46, 230, 197, 0.07) 55%, rgba(46, 230, 197, 0.02) 100%);
+  animation: lvBarPulse 2.2s ease-in-out infinite;
+}
+.lv-row-new:hover {
+  background: linear-gradient(90deg, rgba(46, 230, 197, 0.28) 0%, rgba(46, 230, 197, 0.10) 55%, rgba(46, 230, 197, 0.03) 100%);
+}
+.lv-new-dot { position: relative; }
+.lv-new-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #2ee6c5;
+  animation: lvRing 1.6s ease-out infinite;
+}
+.lv-toast { animation: lvToastIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.lv-bell-ring { animation: lvBell 1.4s ease-in-out infinite; transform-origin: 50% 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-row-new, .lv-new-dot::after, .lv-toast, .lv-bell-ring { animation: none; }
+  .lv-row-new { box-shadow: inset 4px 0 0 #2ee6c5; }
+}
+
+/* ============================================================
+   ADMIN PANEL THEME — "Slate Mist" (soft blue-grey, medium-light)
+   Scoped to <div class="admin-light"> (AdminPortal only). The player
+   dashboard, chat widget and public site are NOT affected.
+   ============================================================ */
+.admin-light {
+  --a-page: #d5ecea;      /* main background */
+  --a-panel: #e4f4f2;     /* sidebars, headers, bubbles */
+  --a-card: #f1fbfa;      /* inputs, cards */
+  --a-hover: #c9e8e5;     /* hover / selected rows */
+  --a-border: #b3d8d4;
+  --a-text: #1b403c;
+  --a-text-2: #3b6863;
+  --a-muted: #56847f;
+  --a-accent: #46e5d5;
+  --a-accent-2: #3bdbcb;
+  --a-accent-text: #30a398;
+}
+body.admin-light-body { background-color: #d5ecea; color: #1b403c; }
+
+.admin-light {
+  min-height: 100vh;
+  background: var(--a-page);
+  color: var(--a-text);
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+.admin-light h1, .admin-light h2, .admin-light h3, .admin-light h4, .admin-light h5, .admin-light h6,
+.admin-light .font-display {
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.015em;
+  color: var(--a-text);
+}
+.admin-light .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.admin-light ::selection { background: #a5fcf3; color: #1b403c; }
+
+/* Surfaces */
+.admin-light .bg-\[\#041413\] { background-color: var(--a-card); }
+.admin-light .bg-\[\#08201e\],
+.admin-light .bg-\[\#07201e\],
+.admin-light .bg-\[\#103632\] { background-color: var(--a-panel); }
+.admin-light .bg-\[\#0e3330\],
+.admin-light .bg-\[\#0e3330\]\/40,
+.admin-light .hover\:bg-\[\#0e3330\]:hover { background-color: var(--a-hover); }
+.admin-light .hover\:bg-\[\#041413\]\/60:hover,
+.admin-light .hover\:bg-white\/5:hover,
+.admin-light .bg-\[\#041413\]\/60,
+.admin-light .bg-white\/5 { background-color: #dbf1ef; }
+.admin-light .bg-\[\#1a6860\] { background-color: #bcf5ef; }
+.admin-light .bg-slate-800 { background-color: #c3e3e0; }
+.admin-light .bg-black\/30, .admin-light .hover\:bg-black\/30:hover { background-color: rgba(27, 64, 60, 0.12); }
+.admin-light .bg-black\/20 { background-color: rgba(27, 64, 60, 0.08); }
+.admin-light .bg-black\/10 { background-color: rgba(27, 64, 60, 0.05); }
+.admin-light span.bg-white { background-color: #3b6863; }
+
+/* Borders / dividers */
+.admin-light .border-\[\#0e3330\],
+.admin-light .border-\[\#175049\],
+.admin-light .border-slate-700\/50,
+.admin-light .border-slate-600,
+.admin-light .hover\:border-slate-600:hover { border-color: var(--a-border); }
+.admin-light .divide-\[\#175049\] > :not(:last-child),
+.admin-light .divide-\[\#0e3330\] > :not(:last-child),
+.admin-light .divide-\[\#0e3330\]\/60 > :not(:last-child) { border-color: var(--a-border); }
+.admin-light .border-\[\#ff5d73\],
+.admin-light .focus\:border-\[\#ff5d73\]:focus { border-color: var(--a-accent); }
+.admin-light [class*="border-[#ff5d73]/"],
+.admin-light [class*="border-[#f76707]/"],
+.admin-light [class*="hover:border-[#ff5d73]"]:hover { border-color: rgba(70, 229, 213, 0.40); }
+.admin-light .border-white\/10 { border-color: rgba(27, 64, 60, 0.14); }
+
+/* Text */
+.admin-light .text-white { color: var(--a-text); }
+.admin-light .text-slate-100, .admin-light .text-slate-200 { color: var(--a-text); }
+.admin-light .text-slate-300, .admin-light .text-slate-600 { color: var(--a-text-2); }
+.admin-light .text-slate-400, .admin-light .text-slate-500,
+.admin-light .text-\[\#9bbdb6\] { color: var(--a-muted); }
+.admin-light .hover\:text-white:hover { color: var(--a-text); }
+.admin-light .text-\[\#ff5d73\],
+.admin-light .text-\[\#f9a06d\],
+.admin-light .text-\[\#f76707\],
+.admin-light .text-rose-300 { color: var(--a-accent-text); }
+.admin-light .text-\[\#F59E0B\], .admin-light .text-\[\#FBBF24\],
+.admin-light .text-amber-400, .admin-light .text-amber-300, .admin-light .text-amber-300\/80 { color: #92400e; }
+.admin-light .text-emerald-200, .admin-light .text-emerald-300, .admin-light .text-emerald-400 { color: #046c4e; }
+.admin-light .text-rose-200, .admin-light .text-rose-300, .admin-light .text-rose-400 { color: #be123c; }
+.admin-light .text-red-400 { color: #b91c1c; }
+.admin-light .text-\[\#2ee6c5\], .admin-light .text-teal-300 { color: #078578; }
+.admin-light .text-orange-300 { color: #9a3412; }
+.admin-light .text-lime-300 { color: #3f6212; }
+.admin-light .text-teal-300 { color: #115e59; }
+.admin-light .text-teal-300 { color: #078578; }
+.admin-light .text-teal-300 { color: #30a398; }
+.admin-light .text-rose-300 { color: #198f83; }
+.admin-light .text-yellow-200 { color: #854d0e; }
+.admin-light input, .admin-light textarea, .admin-light select { color: var(--a-text); caret-color: var(--a-accent); }
+.admin-light input::placeholder, .admin-light textarea::placeholder,
+.admin-light .placeholder-\[\#9bbdb6\]::placeholder { color: #76a39e; }
+
+/* Tinted status backgrounds */
+.admin-light .bg-emerald-950\/60, .admin-light .bg-emerald-950\/40,
+.admin-light .bg-emerald-500\/10, .admin-light .bg-emerald-500\/20 { background-color: #c8ecdc; }
+.admin-light .bg-rose-950\/60, .admin-light .bg-rose-950\/30,
+.admin-light .bg-red-500\/10, .admin-light .bg-red-500\/15, .admin-light .bg-red-500\/25,
+.admin-light .hover\:bg-red-500\/25:hover { background-color: #f6d0d6; }
+.admin-light .bg-amber-500\/20, .admin-light .bg-amber-500\/30 { background-color: #f6e3b4; }
+.admin-light .bg-\[\#ff5d73\]\/10, .admin-light .bg-\[\#ff5d73\]\/20,
+.admin-light .bg-\[\#f76707\]\/20, .admin-light .bg-\[\#f76707\]\/30 { background-color: #d3f7f3; }
+.admin-light .border-emerald-700\/40, .admin-light .border-emerald-500\/30 { border-color: #7fcaa9; }
+.admin-light .border-rose-700\/40, .admin-light .border-rose-500\/40, .admin-light .border-red-500\/30 { border-color: #e59aa7; }
+.admin-light .border-amber-500\/40, .admin-light .border-\[\#F59E0B\]\/40 { border-color: #d9b45a; }
+
+/* Brand gradient: indigo → blue, white text kept on filled buttons */
+.admin-light .from-\[\#e11d48\], .admin-light .from-\[\#ff5d73\] { --tw-gradient-from: #46e5d5; }
+.admin-light .to-\[\#e8590c\], .admin-light .to-\[\#f76707\] { --tw-gradient-to: #3bdbcb; }
+.admin-light .bg-gradient-to-r.text-white:not([class*="from-[#ff5d73]/"]),
+.admin-light .bg-gradient-to-tr.text-white,
+.admin-light .bg-red-500.text-white, .admin-light .bg-emerald-500.text-white,
+.admin-light .bg-\[\#0d9488\].text-white, .admin-light .bg-\[\#ff5d73\].text-white { color: #ffffff; }
+.admin-light .bg-gradient-to-r.text-white:not([class*="from-[#ff5d73]/"]) * { color: inherit; }
+.admin-light .text-\[\#041413\] { color: #1b403c; }
+
+/* Soft shadows instead of neon glows */
+.admin-light [class*="shadow-[#ff5d73]"] { --tw-shadow-color: rgba(27, 64, 60, 0.18); }
+.admin-light .shadow-2xl, .admin-light .shadow-xl { --tw-shadow-color: rgba(27, 64, 60, 0.22); }
+.admin-light .blur-3xl { display: none; }
+
+/* New-message highlight + animations */
+.admin-light .lv-row-new { background: linear-gradient(90deg, rgba(70, 229, 213, 0.22) 0%, rgba(70, 229, 213, 0.08) 60%, transparent 100%); }
+.admin-light .lv-row-new:hover { background: linear-gradient(90deg, rgba(70, 229, 213, 0.30) 0%, rgba(70, 229, 213, 0.12) 60%, transparent 100%); }
+.admin-light .lv-new-dot::after { background: #46e5d5; }
+
+.admin-light * { scrollbar-color: #9fccc8 transparent; }
